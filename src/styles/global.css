@@ -16,6 +16,16 @@
     border-color: var(--color-gray-200, currentColor);
   }
 
+  /* Long words, URLs and inline code in articles wrap instead of widening the page on small screens. */
+  .prose {
+    overflow-wrap: anywhere;
+  }
+
+  .prose :not(pre) > code {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;

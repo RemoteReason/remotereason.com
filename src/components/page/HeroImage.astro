@@ -1,11 +1,13 @@
 ---
 interface Props {
   image: string;
+  /** Describes the screenshot for screen readers. */
+  alt?: string;
 }
 
-const { image } = Astro.props;
+const { image, alt = "Product screenshot" } = Astro.props;
 ---
 
 <div class="static px-0 -mr-10 -ml-10 md:m-0">
-  <img src={image} alt="Product screenshot" />
+  <img src={image} alt={alt} />
 </div>

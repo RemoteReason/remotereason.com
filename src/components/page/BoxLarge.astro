@@ -4,9 +4,11 @@ interface Props {
   alignment?: "left" | "right";
   title: string;
   image: string;
+  /** Describes the screenshot for screen readers; defaults to the section title. */
+  alt?: string;
 }
 
-const { alignment = "left", title, image } = Astro.props;
+const { alignment = "left", title, image, alt = `Screenshot: ${title}` } = Astro.props;
 ---
 
 <div
@@ -16,12 +18,12 @@ const { alignment = "left", title, image } = Astro.props;
   ]}
 >
   <div class="flex flex-col pb-6 lg:pl-8 lg:w-1/2 lg:flex-row">
-    <img src={image} alt="Product screenshot" class="object-contain object-left" />
+    <img src={image} alt={alt} class="object-contain object-left" />
   </div>
   {/* Tailwind v3 `space-x-16` put this margin on the text column, also when reversed */}
   <div class="flex flex-col lg:w-1/2 lg:ml-16">
     <div class="flex flex-col space-y-2 pt-6 lg:pt-0 lg:pr-8">
-      <h4 class="max-w-md text-lg md:text-xl font-semibold">{title}</h4>
+      <h3 class="max-w-md text-lg md:text-xl font-semibold">{title}</h3>
       <div class="text-base/7 text-gray-700">
         <slot />
       </div>

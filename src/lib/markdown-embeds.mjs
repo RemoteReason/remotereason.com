@@ -30,7 +30,7 @@ function replaceYoutubeLink(node, ctx) {
 
   ctx.replaceNode(node, {
     type: "html",
-    value: `<iframe width="560" height="315" src="https://www.youtube.com/embed/${match[1]}" frameborder="0" allowfullscreen></iframe>`,
+    value: `<iframe width="560" height="315" style="width:100%;max-width:560px;height:auto;aspect-ratio:16/9" src="https://www.youtube.com/embed/${match[1]}" title="YouTube video player" frameborder="0" allowfullscreen></iframe>`,
   });
 }
 

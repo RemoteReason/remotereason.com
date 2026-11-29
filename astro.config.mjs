@@ -15,6 +15,8 @@ export default defineConfig({
   markdown: {
     processor: satteri({ mdastPlugins: [markdownEmbeds()] }),
     syntaxHighlight: { type: "shiki", excludeLangs: ["mermaid"] },
+    // github-dark-default keeps code comments above the WCAG AA 4.5:1 contrast ratio (github-dark is 3.04:1).
+    shikiConfig: { theme: "github-dark-default" },
   },
   vite: {
     plugins: [tailwindcss()],

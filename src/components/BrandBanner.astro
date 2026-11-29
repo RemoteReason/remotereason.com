@@ -1,14 +1,22 @@
 ---
 import Icon from "./Icon.astro";
+
+interface Props {
+  /** Use 1 when the banner is the page's main heading. */
+  headingLevel?: 1 | 2;
+}
+
+const { headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 1 ? "h1" : "h2";
 ---
 
 <div class="mx-auto max-w-2xl lg:text-center font-mono">
-  <h2 class="text-base/7 font-semibold text-black font-mono">for AI first companies</h2>
-  <p
+  <p class="text-base/7 font-semibold text-black font-mono">for AI first companies</p>
+  <Heading
     class="p-4 mt-2 text-pretty text-4xl tracking-tight text-white sm:text-5xl lg:text-balance rounded-lg bg-black"
   >
-    we build software for humans and bots<span class="animate-pulse">_</span>
-  </p>
+    we build software for humans and bots<span class="animate-pulse" aria-hidden="true">_</span>
+  </Heading>
   <p class="mt-6 text-lg/8 text-black font-semibold font-mono">
     AI sparkles <Icon name="hero-sparkles" class="h-5 w-5 px-2 text-indigo-600" />
     apps and clouds

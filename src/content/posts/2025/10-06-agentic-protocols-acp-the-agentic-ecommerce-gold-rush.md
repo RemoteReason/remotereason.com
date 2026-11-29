@@ -77,7 +77,7 @@ The protocol is called [Agentic Commerce Protocol](https://www.agenticcommerce.d
 
 Right now (Oct 2025) [OpenAI](https://developers.openai.com/commerce/) is the only chatbot operator that supports ACP fully (as it was developed by OpenAI and Stripe and released with Shopify & Etsy as early adopters). 
 
-#### Why is ACP valuable?
+### Why is ACP valuable?
 With ACP the e-commerce ecosystem can be plugged directly into any agentic ecosystem. Agents can build up a database of available products from merchants in the ecosystem & guide shoppers directly in the conversation. 
 
 This unlocks additional value for any agent (or agent team) as it can generate revenue to it's operator via commissions.

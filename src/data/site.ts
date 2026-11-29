@@ -349,7 +349,7 @@ export const clients = [
     location: "Paris",
   },
   {
-    name: "Font Due",
+    name: "Fontdue",
     image: "/clients/fontdue.webp",
     description:
       "The ecommerce platform for independent type foundries - Build your website. Manage your content. Own distribution. Sell your fonts.",
@@ -357,31 +357,49 @@ export const clients = [
     countryCode: "US",
     location: "New York / NY",
   },
+  {
+    name: "SocialGenomics",
+    image: "/clients/socialgenomics.webp",
+    description:
+      "Saving millions of lives by connecting patients globally to let them help scientists find cures faster. A patient platform that matches people, scientists and research based on the specific gene mutation causing their disease.",
+    website: "socialgenomics.co",
+    countryCode: "NL",
+    location: "Utrecht",
+  },
+  {
+    name: "Noorderpark",
+    image: "/clients/noorderpark.webp",
+    description:
+      "Stichting Noorderpark brings Amsterdam-Noord's largest park to life. Nature, culture, play, sport and community activities, all bundled in one place so residents can join in and contribute to a lively, green park.",
+    website: "noorderpark.nl",
+    countryCode: "NL",
+    location: "Amsterdam",
+  },
 ];
 
 export const cases = [
   {
     name: "NativeDSD",
-    image: "/cases/nativedsd_case.png",
-    industry: "Arts, entertainment & music",
+    image: "/cases/nativedsd_cover.webp",
+    industry: "E-commerce & music",
     casePage: "/page/nativedsd",
   },
   {
     name: "Signetta",
-    image: "/cases/signetta_case.png",
-    industry: "E-commerce platform",
+    image: "/cases/signetta_cover.webp",
+    industry: "E-signing & document workflows",
     casePage: "/page/signetta",
   },
   {
-    name: "Font Due",
-    image: "/cases/fontdue_about.png",
-    industry: "E-commerce",
+    name: "Fontdue",
+    image: "/cases/fontdue_cover.webp",
+    industry: "E-commerce & fonts",
     casePage: "/page/fontdue",
   },
   {
     name: "Burohelp",
-    image: "/cases/burohelp_case.png",
-    industry: "Non-Profit, Public Benefit",
+    image: "/cases/burohelp_cover.webp",
+    industry: "B2B marketplace",
     casePage: "/page/burohelp",
   },
 ];
