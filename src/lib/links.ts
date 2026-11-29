@@ -18,6 +18,10 @@ export const blogPostThumbnailUrl = (post: CollectionEntry<"posts">) =>
 /** ISO date (YYYY-MM-DD), matching how the original site printed post dates. */
 export const formatDate = (date: Date) => date.toISOString().slice(0, 10);
 
+/** Human-readable date, e.g. "21 Nov 2025". */
+export const formatDisplayDate = (date: Date) =>
+  date.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
 /** Truncates on word boundaries, appending "..." when the text is cut. */
 export function truncate(text: string, maxLength: number) {
   if (text.length <= maxLength) return text;

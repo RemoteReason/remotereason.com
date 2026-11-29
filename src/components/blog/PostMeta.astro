@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate, formatDisplayDate } from "../../lib/links";
+import { readingTime } from "../../lib/posts";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  showAuthor?: boolean;
+  class?: string;
+}
+
+const { post, showAuthor = false, class: className } = Astro.props;
+---
+
+<p class:list={["flex flex-wrap items-center gap-x-2 text-sm text-gray-600", className]}>
+  {
+    showAuthor && (
+      <>
+        <span class="font-medium text-gray-900">{post.data.author}</span>
+        <span aria-hidden="true">&middot;</span>
+      </>
+    )
+  }
+  <time datetime={formatDate(post.data.date)}>{formatDisplayDate(post.data.date)}</time>
+  <span aria-hidden="true">&middot;</span>
+  <span>{readingTime(post)} min read</span>
+</p>

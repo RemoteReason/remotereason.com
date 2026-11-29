@@ -1,66 +1,67 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
-import Icon from "../../components/Icon.astro";
+import PostCard from "../../components/blog/PostCard.astro";
+import PostImage from "../../components/blog/PostImage.astro";
+import PostMeta from "../../components/blog/PostMeta.astro";
+import PostTags from "../../components/blog/PostTags.astro";
 import LetsTalkCta from "../../components/LetsTalkCta.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import { blogPostPageData } from "../../data/pages";
-import { blogPostPath, blogPostThumbnailPath, formatDate } from "../../lib/links";
+import { blogPostPageData, pages } from "../../data/pages";
+import { blogPostThumbnailPath } from "../../lib/links";
 import { getPosts } from "../../lib/posts";
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post, related: posts.filter((other) => other.id !== post.id).slice(0, 3) },
+  }));
 }) satisfies GetStaticPaths;
 
-const { post } = Astro.props;
+const { post, related } = Astro.props;
 const { Content } = await render(post);
 const page = blogPostPageData(post);
 ---
 
 <BaseLayout title={page.title} description={page.description} openGraph={page.openGraph} variant="blog">
-  <div class="bg-white px-6 py-12 lg:px-8">
-    <div class="lg:flex lg:items-center lg:justify-between">
-      <div class="min-w-0 flex-1">
-        <h1 class="text-2xl/7 font-bold text-gray-900 sm:text-3xl sm:tracking-tight">{post.data.title}</h1>
-        <div class="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-6">
-          <div class="mt-2 flex items-center text-sm text-gray-500 py-2">
-            <Icon name="hero-user" class="h-5 w-5 px-2" />
-            <span class="px-2">{post.data.author}</span>
-          </div>
+  <article class="bg-white py-6 sm:py-10">
+    <header class="mx-auto max-w-3xl px-2 sm:px-0">
+      <a
+        href={pages.blog.url}
+        class="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:text-indigo-800"
+      >
+        <span aria-hidden="true">&larr;</span> All articles
+      </a>
+      <PostTags tags={post.data.tags} class="mt-8" />
+      <h1 class="mt-4 text-balance text-3xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
+        {post.data.title}
+      </h1>
+      <p class="mt-5 text-lg/8 text-gray-600">{post.data.description}</p>
+      <PostMeta post={post} showAuthor class="mt-6" />
+    </header>
 
-          <div class="mt-2 flex items-center text-sm text-gray-500 py-2">
-            <Icon name="hero-calendar" class="h-5 w-5 px-2" />
-            <time class="px-2" datetime={formatDate(post.data.date)}>{formatDate(post.data.date)}</time>
-          </div>
+    <PostImage
+      src={blogPostThumbnailPath(post)}
+      class="mx-auto mt-10 aspect-[16/9] max-w-5xl rounded-2xl sm:mt-12 sm:rounded-3xl"
+      eager
+    />
 
-          <div class="mt-2 flex items-center text-sm text-gray-500 py-2">
-            <Icon name="hero-tag" class="h-5 w-5" />
-            <span class="px-2">
-              {
-                post.data.tags.map((tag) => (
-                  <Fragment>
-                    <a
-                      href={blogPostPath(post)}
-                      class="inline-flex items-center rounded-full bg-gray-50 px-2 py-1 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10"
-                    >
-                      {tag}
-                    </a>{" "}
-                  </Fragment>
-                ))
-              }
-            </span>
-          </div>
-        </div>
-      </div>
+    <div
+      class="prose prose-gray mx-auto mt-12 max-w-3xl px-2 sm:prose-lg sm:px-0 prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-indigo-600 prose-a:underline-offset-2 hover:prose-a:text-indigo-800 prose-img:rounded-xl prose-img:ring-1 prose-img:ring-gray-900/10 prose-pre:rounded-xl"
+    >
+      <Content />
     </div>
+  </article>
 
-    <img src={blogPostThumbnailPath(post)} alt={post.data.title} class="w-full h-auto py-4" />
-    <div class="mx-auto max-w-[96rem] py-8 text-base/7 text-gray-700 [&_.prose]:max-w-none">
-      <div class="prose">
-        <Content />
-      </div>
+  <section class="mx-auto mt-20 max-w-7xl border-t border-gray-200 px-2 pt-16 sm:px-6 lg:px-8" aria-labelledby="keep-reading">
+    <h2 id="keep-reading" class="text-2xl font-semibold tracking-tight text-gray-900">Keep reading</h2>
+    <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((other) => <PostCard post={other} />)}
     </div>
+  </section>
+
+  <div class="mt-20">
+    <LetsTalkCta />
   </div>
-  <LetsTalkCta />
 </BaseLayout>

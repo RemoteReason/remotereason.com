@@ -1,70 +1,63 @@
 ---
-import BrandBanner from "../../components/BrandBanner.astro";
+import PostCard from "../../components/blog/PostCard.astro";
+import PostImage from "../../components/blog/PostImage.astro";
+import PostMeta from "../../components/blog/PostMeta.astro";
+import PostTags from "../../components/blog/PostTags.astro";
 import LetsTalkCta from "../../components/LetsTalkCta.astro";
-import PageCentered from "../../components/layout/PageCentered.astro";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { pages } from "../../data/pages";
-import { blogPostPath, blogPostThumbnailPath, formatDate, truncate } from "../../lib/links";
+import { blogPostPath, blogPostThumbnailPath } from "../../lib/links";
 import { getPosts } from "../../lib/posts";
 
 const page = pages.blog;
-const posts = await getPosts();
+const [featured, ...rest] = await getPosts();
 ---
 
 <BaseLayout title={page.title} description={page.description} openGraph={page.openGraph}>
-  <PageCentered>
-    <BrandBanner />
-    <div class="bg-white py-8 sm:py-8">
-      <div class="mx-auto max-w-[1400px] px-6 lg:px-8">
-        <div class="mx-auto max-w-[1400px]">
-          <h1 class="text-pretty text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">Blog</h1>
-          <p class="mt-2 text-lg/8 text-gray-600">AI, Elixir, MVPs, production mindset and more.</p>
-          <div class="mt-16 grid grid-cols-1 gap-x-12 gap-y-16 lg:mt-20 lg:grid-cols-2">
-            {
-              posts.map((post) => (
-                <article id={post.id} class="relative isolate flex flex-col gap-8">
-                  <div class="relative aspect-[2/1]">
-                    <img
-                      src={blogPostThumbnailPath(post)}
-                      alt={post.data.title}
-                      loading="lazy"
-                      class="absolute inset-0 size-full rounded-2xl bg-gray-50 object-cover"
-                    />
-                    <div class="absolute inset-0 rounded-2xl ring-1 ring-inset ring-gray-900/10" />
-                  </div>
-                  <div>
-                    <div class="flex items-center gap-x-4 text-xs">
-                      <time datetime={formatDate(post.data.date)} class="text-gray-500">
-                        {formatDate(post.data.date)}
-                      </time>
-                    </div>
-                    <div class="group relative">
-                      <h2 class="mt-3 text-lg/6 font-semibold text-gray-900 group-hover:text-gray-600">
-                        <a href={blogPostPath(post)}>
-                          <span class="absolute inset-0" />
-                          {post.data.title}
-                        </a>
-                      </h2>
-                      <p class="mt-5 text-sm/6 text-gray-600">{truncate(post.data.description, 100)}</p>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs py-4">
-                      {post.data.tags.slice(0, 5).map((tag) => (
-                        <a
-                          href={blogPostPath(post)}
-                          class="relative z-10 rounded-full bg-gray-50 px-3 py-1.5 font-medium text-gray-600 hover:bg-gray-100"
-                        >
-                          {tag}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                </article>
-              ))
-            }
-          </div>
+  <div class="bg-white py-8 sm:py-12">
+    <div class="mx-auto max-w-7xl px-2 sm:px-6 lg:px-8">
+      <header class="max-w-3xl">
+        <p class="text-sm font-semibold uppercase tracking-wider text-indigo-600">Blog</p>
+        <h1 class="mt-2 text-balance text-4xl font-semibold tracking-tight text-gray-900 sm:text-5xl">
+          Notes from building AI-first software
+        </h1>
+        <p class="mt-4 text-lg/8 text-gray-600">AI, Elixir, MVPs, production mindset and more.</p>
+      </header>
+
+      {
+        featured && (
+          <article class="group relative mt-12 grid items-center gap-8 rounded-3xl bg-gray-50 p-4 ring-1 ring-gray-900/5 sm:p-6 lg:mt-16 lg:grid-cols-2 lg:gap-12 lg:p-8">
+            <PostImage
+              src={blogPostThumbnailPath(featured)}
+              class="aspect-[16/10] rounded-2xl transition duration-300 group-hover:shadow-lg"
+              eager
+            />
+            <div class="lg:pr-4">
+              <p class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Latest article</p>
+              <PostMeta post={featured} class="mt-3" />
+              <h2 class="mt-3 text-pretty text-2xl font-semibold tracking-tight text-gray-900 group-hover:text-indigo-700 sm:text-3xl">
+                <a href={blogPostPath(featured)}>
+                  <span class="absolute inset-0 rounded-3xl" aria-hidden="true" />
+                  {featured.data.title}
+                </a>
+              </h2>
+              <p class="mt-4 text-base/7 text-gray-600">{featured.data.description}</p>
+              <PostTags tags={featured.data.tags} class="mt-5" />
+              <p class="mt-6 text-sm font-semibold text-indigo-600" aria-hidden="true">
+                Read article <span class="inline-block transition group-hover:translate-x-1">&rarr;</span>
+              </p>
+            </div>
+          </article>
+        )
+      }
+
+      <section class="mt-16 sm:mt-20" aria-labelledby="more-articles">
+        <h2 id="more-articles" class="text-2xl font-semibold tracking-tight text-gray-900">More articles</h2>
+        <div class="mt-8 grid grid-cols-1 gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
+          {rest.map((post) => <PostCard post={post} />)}
         </div>
-      </div>
+      </section>
     </div>
-    <LetsTalkCta />
-  </PageCentered>
+  </div>
+  <LetsTalkCta />
 </BaseLayout>

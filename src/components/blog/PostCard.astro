@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostImage from "./PostImage.astro";
+import PostMeta from "./PostMeta.astro";
+import PostTags from "./PostTags.astro";
+import { blogPostPath, blogPostThumbnailPath } from "../../lib/links";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+  /** Heading level for the title, so the card fits the page outline. */
+  headingLevel?: 2 | 3;
+}
+
+const { post, headingLevel = 3 } = Astro.props;
+const Heading = headingLevel === 2 ? "h2" : "h3";
+---
+
+<article class="group relative flex flex-col">
+  <PostImage
+    src={blogPostThumbnailPath(post)}
+    class="aspect-[16/10] rounded-2xl transition duration-300 group-hover:shadow-lg"
+  />
+  <PostMeta post={post} class="mt-5" />
+  <Heading class="mt-2 text-lg/7 font-semibold text-gray-900 text-pretty group-hover:text-indigo-700">
+    <a href={blogPostPath(post)}>
+      <span class="absolute inset-0 rounded-2xl" aria-hidden="true"></span>
+      {post.data.title}
+    </a>
+  </Heading>
+  <p class="mt-2 line-clamp-3 text-sm/6 text-gray-600">{post.data.description}</p>
+  <PostTags tags={post.data.tags.slice(0, 4)} class="mt-4" />
+</article>

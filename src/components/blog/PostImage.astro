@@ -1,0 +1,26 @@
+---
+// Shows a post illustration whole (never cropped), whatever its aspect ratio:
+// the image is contained in the frame and a blurred copy fills the empty space behind it.
+interface Props {
+  src: string;
+  /** Frame classes, e.g. aspect ratio and rounding. */
+  class?: string;
+  eager?: boolean;
+}
+
+const { src, class: className, eager = false } = Astro.props;
+const loading = eager ? "eager" : "lazy";
+---
+
+<div class:list={["relative overflow-hidden bg-gray-100", className]}>
+  <img
+    src={src}
+    alt=""
+    aria-hidden="true"
+    loading={loading}
+    decoding="async"
+    class="absolute inset-0 size-full scale-110 object-cover opacity-60 blur-2xl saturate-150"
+  />
+  <img src={src} alt="" loading={loading} decoding="async" class="relative size-full object-contain" />
+  <div class="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-gray-900/10"></div>
+</div>
